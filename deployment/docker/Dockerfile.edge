@@ -1,0 +1,41 @@
+# Dockerfile for Edge Deployment (ARM64 - Raspberry Pi / Jetson)
+FROM python:3.11-slim
+
+# Optimized for ARM64 architecture
+WORKDIR /app
+
+# Install minimal dependencies
+RUN apt-get update && apt-get install -y \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies (minimal for edge)
+RUN pip install --no-cache-dir \
+    torch==2.1.0 --index-url https://download.pytorch.org/whl/cpu \
+    transformers==4.36.0 \
+    numpy \
+    pandas \
+    fastapi \
+    uvicorn \
+    psutil
+
+# Copy only necessary code
+COPY config/ ./config/
+COPY models/lfm/ ./models/lfm/
+COPY models/__init__.py ./models/
+COPY models/registry.py ./models/
+
+# Set environment variables
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+ENV DEFAULT_DEVICE=cpu
+
+# Expose port
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:8080/health || exit 1
+
+# Run inference server
+CMD ["python", "-m", "models.lfm.inference", "--host", "0.0.0.0", "--port", "8080"]

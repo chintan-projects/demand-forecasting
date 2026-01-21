@@ -1,0 +1,21 @@
+{
+  "name": "liquid-inventory-dashboard",
+  "version": "1.0.0",
+  "description": "Liquid Inventory Demo Dashboard",
+  "scripts": {
+    "dev": "streamlit run demo/app.py",
+    "test": "pytest tests/",
+    "lint": "ruff check .",
+    "format": "ruff format .",
+    "benchmark": "python -m evaluation.benchmark",
+    "download-data": "python data/scripts/download_data.py"
+  },
+  "keywords": [
+    "demand-forecasting",
+    "lfm",
+    "liquid-foundation-models",
+    "time-series"
+  ],
+  "author": "Liquid AI Demo Team",
+  "license": "MIT"
+}

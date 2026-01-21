@@ -1,0 +1,41 @@
+# Core ML
+torch>=2.1.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# LFM via llama-cpp-python (GGUF format)
+# Uses local models from ~/projects/models/liquid-ai/
+llama-cpp-python>=0.2.0
+
+# LFM/LEAP (when available)
+# liquid-ai-sdk>=0.1.0
+
+# Baselines - Real Models (optional, falls back to mock if not installed)
+# Chronos: pip install git+https://github.com/amazon-science/chronos-forecasting.git
+# Prophet: pip install prophet
+# For quick setup without baselines, these can be skipped
+
+# Demo UI
+streamlit>=1.29.0
+plotly>=5.18.0
+
+# API
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+psutil>=5.9.0
+tqdm>=4.66.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Data
+kaggle>=1.5.0
+holidays>=0.37
+requests>=2.31.0

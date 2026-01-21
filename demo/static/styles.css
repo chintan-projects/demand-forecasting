@@ -1,0 +1,170 @@
+/* Liquid Inventory Demo Styles */
+
+:root {
+    --primary-color: #1E3A5F;
+    --secondary-color: #2E86AB;
+    --accent-color: #00A896;
+    --warning-color: #FF6B6B;
+    --success-color: #4CAF50;
+    --background-light: #F8FAFB;
+    --text-dark: #1E3A5F;
+    --text-light: #6B7C93;
+}
+
+/* Main header */
+.main-header {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.sub-header {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 2rem;
+}
+
+/* Metric cards */
+.metric-card {
+    background: linear-gradient(135deg, #E8F4F8 0%, #FFFFFF 100%);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.warning-card {
+    background: #FFF3E0;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #FF9800;
+    margin-bottom: 1rem;
+}
+
+.success-card {
+    background: #E8F5E9;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--success-color);
+    margin-bottom: 1rem;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 24px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: 50px;
+    padding: 10px 24px;
+    font-weight: 600;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: var(--background-light);
+}
+
+[data-testid="stSidebar"] .stSelectbox label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.stButton > button:hover {
+    background-color: #008B7A;
+    box-shadow: 0 4px 12px rgba(0, 168, 150, 0.3);
+}
+
+/* Charts */
+.js-plotly-plot {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Metrics */
+[data-testid="stMetricValue"] {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 0.9rem;
+}
+
+/* Expanders */
+.streamlit-expanderHeader {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Progress bar */
+.stProgress > div > div > div > div {
+    background-color: var(--accent-color);
+}
+
+/* Tables */
+.dataframe {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dataframe th {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+/* Code blocks */
+code {
+    background-color: #F0F4F8;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+/* Alerts */
+.stAlert {
+    border-radius: 8px;
+}
+
+/* Comparison layout */
+.comparison-column {
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation for noise injection */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.injecting-noise {
+    animation: pulse 1s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-header {
+        font-size: 1.8rem;
+    }
+
+    .sub-header {
+        font-size: 1rem;
+    }
+}
